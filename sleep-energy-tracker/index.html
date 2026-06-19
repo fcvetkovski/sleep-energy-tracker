@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sleep & Energy Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🌙</div>
+      <div>
+        <h1>Sleep & Energy Tracker</h1>
+        <p>Track sleep, energy and build healthier routines.</p>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-view="dashboard">Dashboard</button>
+      <button class="tab" data-view="log">Log Today</button>
+      <button class="tab" data-view="history">History</button>
+      <button class="tab" data-view="charts">Charts</button>
+      <button class="tab" data-view="badges">Badges</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="dashboard" class="view active-view">
+      <div class="hero">
+        <div>
+          <span class="eyebrow">Student wellness</span>
+          <h2>Improve your sleep. Boost your daytime energy.</h2>
+          <p>The app calculates a Sleep Quality Score based on sleep duration, bedtime, wake-up time and daytime energy.</p>
+        </div>
+        <div class="moon-card">✨ Better sleep starts tonight</div>
+      </div>
+
+      <div class="grid">
+        <div class="card score-card">
+          <h3>Today's Sleep Score</h3>
+          <div class="score-ring">
+            <svg width="190" height="190">
+              <circle class="ring-bg" cx="95" cy="95" r="56"></circle>
+              <circle class="ring-progress" cx="95" cy="95" r="56"></circle>
+            </svg>
+            <div class="score-text"><strong id="scoreValue">0</strong><span>/100</span></div>
+          </div>
+          <p id="gradeText" class="grade">No entry yet</p>
+        </div>
+
+        <div class="card">
+          <h3>Sleep Streak</h3>
+          <div class="streak">🔥 <strong id="streakValue">0</strong> days</div>
+          <p>Streak grows when your score is 70 or higher.</p>
+        </div>
+
+        <div class="card wide">
+          <h3>AI-style Sleep Advice</h3>
+          <div id="adviceText" class="recommendation">Log your first day to get a personalized recommendation.</div>
+        </div>
+
+        <div class="card">
+          <h3>Last Entry</h3>
+          <div class="last-entry">
+            <div><span>😴</span><strong id="lastSleep">-</strong><small>Sleep</small></div>
+            <div><span>🛌</span><strong id="lastBedtime">-</strong><small>Bedtime</small></div>
+            <div><span>⏰</span><strong id="lastWakeup">-</strong><small>Wake up</small></div>
+            <div><span>⚡</span><strong id="lastEnergy">-</strong><small>Energy</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="log" class="view">
+      <div class="card form-card">
+        <h3>Log your sleep</h3>
+        <p>Enter today's sleep habits and calculate your score.</p>
+
+        <label>Date</label>
+        <input id="dateInput" type="date" />
+
+        <label>Sleep hours: <span id="sleepLabel">7</span>h</label>
+        <input id="sleepInput" type="range" min="0" max="12" step="0.5" value="7" />
+
+        <label>Bedtime</label>
+        <input id="bedInput" type="time" value="23:30" />
+
+        <label>Wake-up time</label>
+        <input id="wakeInput" type="time" value="07:00" />
+
+        <label>Daytime energy: <span id="energyLabel">6</span>/10</label>
+        <input id="energyInput" type="range" min="1" max="10" step="1" value="6" />
+
+        <button id="calculateBtn" class="primary-btn">Calculate Score</button>
+        <div class="result-box"><span>Sleep Quality Score</span><strong id="resultScore">0</strong></div>
+        <button id="saveBtn" class="secondary-btn">Save Entry</button>
+      </div>
+    </section>
+
+    <section id="history" class="view">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h3>History</h3>
+            <p>All saved sleep records.</p>
+          </div>
+          <button id="clearBtn" class="danger-btn">Clear All</button>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr><th>Date</th><th>Sleep</th><th>Bedtime</th><th>Wake-up</th><th>Energy</th><th>Score</th><th>Grade</th></tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="charts" class="view">
+      <div class="card chart-card">
+        <h3>Sleep Score Trend</h3>
+        <canvas id="scoreChart"></canvas>
+      </div>
+      <div class="card chart-card">
+        <h3>Sleep Hours vs Energy</h3>
+        <canvas id="habitChart"></canvas>
+      </div>
+    </section>
+
+    <section id="badges" class="view">
+      <div class="card">
+        <h3>Achievement Badges</h3>
+        <p>Badges unlock automatically based on your history.</p>
+        <div id="badgeList" class="badges"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

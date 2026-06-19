@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="mk">
+<head>
+  <meta charset="utf-8">
+  <title>Sleep &amp; Energy Tracker - проектен извештај</title>
+  <style>
+    @page { size: Letter; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #dfe3ea; }
+    body { font-family: Arial, "Segoe UI", sans-serif; color: #111; font-size: 10.8pt; line-height: 1.18; }
+    .page {
+      width: 8.5in; height: 11in; margin: 0 auto 18px; padding: .72in .82in .62in;
+      background: #fff; position: relative; overflow: hidden; page-break-after: always;
+    }
+    .page:last-child { page-break-after: auto; }
+    .footer { position: absolute; bottom: .31in; left: 0; right: 0; text-align: center; color: #888; font-size: 8.5pt; }
+    h1, h2, h3 { color: #303b9f; margin: 0; }
+    h1 { font-size: 25pt; line-height: 1.08; }
+    h2 { font-size: 14.2pt; margin: 0 0 8px; }
+    h3 { font-size: 12pt; margin: 18px 0 6px; }
+    p { margin: 0 0 9px; }
+    ul { margin: 4px 0 12px 23px; padding: 0; }
+    li { margin: 0 0 4px; padding-left: 3px; }
+    .lead { font-size: 12.5pt; color: #5f5f5f; font-style: italic; margin-top: 11px; }
+    .cover { text-align: center; padding-top: 2.05in; }
+    .cover .meta { margin-top: .48in; color: #888; }
+    .cover .author { margin-top: .44in; color: #888; }
+    .section-gap { margin-top: 25px; }
+    .compact h3 { margin-top: 13px; }
+    .compact p { margin-bottom: 7px; }
+    .compact ul { margin-bottom: 9px; }
+    .subtle { color: #5e6474; }
+    .formula { color: #303b9f; font-weight: 700; margin: 12px 0 13px; }
+    .shot { display: block; width: 100%; object-fit: contain; border: 1px solid #d9deea; }
+    .shot.dashboard { height: 3.20in; margin: 10px 0 13px; }
+    .shot.log { height: 3.30in; margin: 5px 0 16px; }
+    .shot.history { height: 3.05in; margin: 8px 0 0; }
+    .shot.charts { height: 3.90in; margin: 8px 0 14px; }
+    .shot.badges { height: 2.18in; margin: 8px 0 11px; }
+    .note { border-left: 4px solid #6c63ff; background: #f2f3ff; padding: 9px 12px; margin: 10px 0 12px; }
+    .tech { columns: 2; column-gap: 30px; margin-top: 2px; }
+    .tech li { break-inside: avoid; }
+    .small { font-size: 9.6pt; }
+    .no-break { break-inside: avoid; }
+    @media print {
+      html, body { background: #fff; }
+      .page { margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <section class="page cover">
+    <h1>Sleep &amp; Energy Tracker</h1>
+    <p class="lead">Веб-апликација за следење на сон и дневна енергија</p>
+    <p class="meta">Предмет: ПНУВ - Дополнителна задача</p>
+    <p class="author">Изработил: Филип Цветковски, индекс 233183</p>
+    <div class="footer">Страна 1 / 6</div>
+  </section>
+
+  <section class="page compact">
+    <h2>1. Цел на проектот</h2>
+    <p>Целта на проектот е да се развие интерактивна веб-апликација која им помага на студентите да ги следат навиките за спиење и да ја поврзат количината и времето на сон со енергијата во текот на денот. Апликацијата претвора неколку едноставни дневни податоци во јасен резултат, историја и практична препорака.</p>
+    <p><strong>Конкретните цели на апликацијата се:</strong></p>
+    <ul>
+      <li>внесување на часови сон, време на легнување и будење и дневна енергија;</li>
+      <li>автоматска пресметка на „Sleep Quality Score“ од 0 до 100;</li>
+      <li>приказ на персонализирани совети според последниот запис;</li>
+      <li>следење на напредок преку историја и графици;</li>
+      <li>мотивација преку streak и систем на значки.</li>
+    </ul>
+
+    <h2 class="section-gap">2. Кој проблем го решава?</h2>
+    <p>Нередовниот распоред за спиење често се следи само според чувството на замор, без податоци што покажуваат што се менува од ден на ден. Корисникот може да заборави кога легнал, колку спиел и дали подобрата рутина навистина ја зголемила неговата енергија.</p>
+    <ul>
+      <li>недоволно или прекумерно траење на сонот;</li>
+      <li>доцно и неконзистентно време на легнување;</li>
+      <li>нестабилно време на будење;</li>
+      <li>ниска дневна енергија и тешко забележливи трендови.</li>
+    </ul>
+    <p>Sleep &amp; Energy Tracker го прави напредокот видлив: секој запис се оценува според исти критериуми, се зачувува локално и може да се спореди со претходните денови.</p>
+
+    <h2 class="section-gap">3. Користени технологии</h2>
+    <ul class="tech">
+      <li><strong>HTML5</strong> - структура и пет главни прикази;</li>
+      <li><strong>CSS3</strong> - responsive дизајн, картички и анимации;</li>
+      <li><strong>JavaScript</strong> - пресметки, интеракција и состојба;</li>
+      <li><strong>Chart.js</strong> - линиски и столбест график;</li>
+      <li><strong>LocalStorage</strong> - локално зачувување на записите.</li>
+    </ul>
+    <p class="small subtle">Проектот работи без backend и база на податоци. Chart.js се вчитува преку CDN, додека корисничките записи остануваат во прелистувачот.</p>
+    <div class="footer">Страна 2 / 6</div>
+  </section>
+
+  <section class="page compact">
+    <h2>4. Како функционира апликацијата?</h2>
+    <p>Апликацијата содржи пет табови: Dashboard, Log Today, History, Charts и Badges.</p>
+
+    <h3>4.1 Dashboard</h3>
+    <p>Главниот екран ги прикажува последниот резултат, тековниот streak, советот и најважните вредности од последниот внесен запис. Кружниот индикатор се ажурира според Sleep Quality Score.</p>
+    <img class="shot dashboard" src="screenshots/01-dashboard.png" alt="Dashboard на Sleep &amp; Energy Tracker">
+
+    <h3>4.2 Log Today</h3>
+    <p>Корисникот избира датум и ги внесува часовите сон, времето на легнување, времето на будење и дневната енергија. Копчето <strong>Calculate Score</strong> го прикажува резултатот, а <strong>Save Entry</strong> го зачувува или заменува записот за избраниот датум.</p>
+    <p class="formula">Score = сон (до 40) + легнување (до 20) + будење (до 15) + енергија (до 25)</p>
+    <div class="note small">Идеалните референтни точки во кодот се 8 часа сон, легнување во 22:30 и будење во 07:00. Резултатот е ограничен на опсег 0-100.</div>
+    <div class="footer">Страна 3 / 6</div>
+  </section>
+
+  <section class="page compact">
+    <img class="shot log" src="screenshots/02-log-today.png" alt="Форма за внесување дневен запис">
+
+    <h3>4.3 History</h3>
+    <p>Табот History прикажува табела со сите зачувани записи, сортирани по датум. За секој запис се гледаат датум, траење на сон, легнување, будење, енергија, резултат и оценка: Excellent, Good, Fair или Needs Work. Копчето <strong>Clear All</strong> ги отстранува сите локални записи по потврда.</p>
+    <img class="shot history" src="screenshots/03-history.png" alt="Историја на записи">
+    <div class="footer">Страна 4 / 6</div>
+  </section>
+
+  <section class="page compact">
+    <h3 style="margin-top:0">4.4 Charts</h3>
+    <p>Табот Charts ги визуелизира најновите 14 записи. Линискиот график го покажува Sleep Score по денови, а столбестиот график ги споредува часовите сон со пријавената енергија.</p>
+    <img class="shot charts" src="screenshots/04-charts.png" alt="Графици за резултат, сон и енергија">
+
+    <h2>5. Gamification - streak и значки</h2>
+    <p>Streak-от се пресметува од најновиот запис наназад и се зголемува додека секој резултат е најмалку 70. Значките се отклучуваат автоматски за прв запис, три добри записи по ред, висока енергија, осум часа сон, седум записи и резултат од најмалку 85.</p>
+    <img class="shot badges" src="screenshots/05-badges.png" alt="Отклучени achievement badges">
+    <div class="footer">Страна 5 / 6</div>
+  </section>
+
+  <section class="page compact">
+    <h2>6. Персонализирани препораки</h2>
+    <p>Советите се генерираат со правила во JavaScript, без надворешен AI сервис. Апликацијата го проверува просечното траење на сонот, последната дневна енергија, времето на легнување и постигнатиот резултат. Потоа прикажува кратка препорака, на пример порано легнување, помалку екран пред спиење или одржување на добриот ритам.</p>
+    <div class="note">Овој пристап е брз, работи локално и дава предвидливи резултати. Ознаката „AI-style“ го опишува стилот на препораката, а не повик кон модел или интернет услуга.</div>
+
+    <h2 class="section-gap">7. Очекуван impact</h2>
+    <p>Апликацијата е наменета за студенти и други корисници кои сакаат едноставен дневник за сон. Очекуваните придобивки се:</p>
+    <ul>
+      <li>поголема свесност за сопствениот распоред за спиење;</li>
+      <li>полесно забележување на врската меѓу сон и дневна енергија;</li>
+      <li>постепено воведување поконзистентно време на легнување и будење;</li>
+      <li>дополнителна мотивација преку резултати, streak и значки;</li>
+      <li>приватност, бидејќи записите се чуваат локално на уредот.</li>
+    </ul>
+
+    <h2 class="section-gap">8. Заклучок</h2>
+    <p>Sleep &amp; Energy Tracker е функционална, responsive веб-апликација што комбинира дневен внес, алгоритам за оценување, препораки, историја, графици и gamification. Проектот демонстрира практична употреба на HTML, CSS, JavaScript, Chart.js и LocalStorage во јасно организиран прототип.</p>
+    <p>Решението не бара корисничка сметка, сервер или база. Податоците остануваат во конкретниот прелистувач, а структурата од три главни фајла - <strong>index.html</strong>, <strong>style.css</strong> и <strong>app.js</strong> - го прави проектот лесен за стартување и понатамошна надградба.</p>
+
+    <h3>Содржина на проектот</h3>
+    <p><strong>index.html</strong> - интерфејс и секции<br>
+       <strong>style.css</strong> - визуелен систем и responsive распоред<br>
+       <strong>app.js</strong> - логика, складирање, графици и значки<br>
+       <strong>README.md</strong> - краток опис и инструкции</p>
+    <div class="footer">Страна 6 / 6</div>
+  </section>
+</body>
+</html>
